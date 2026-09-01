@@ -1,0 +1,3877 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KEHUTANAN UNILA ANGKATAN 2026</title>
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f1f5f2;
+            color: #17251c;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* =====================================================
+           LOGIN / REGISTER
+        ===================================================== */
+
+        #authPage {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #064e3b,
+                    #15803d,
+                    #22c55e
+                );
+        }
+
+        .auth-box {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            padding: 30px;
+            border-radius: 22px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(0,0,0,.25);
+        }
+
+        .logo {
+            width: 75px;
+            height: 75px;
+            margin: auto;
+            border-radius: 50%;
+
+            background: #dcfce7;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 40px;
+        }
+
+        .auth-box h1 {
+            text-align: center;
+            color: #166534;
+            margin-top: 15px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            margin: 8px 0 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+
+            border:
+                1px solid
+                #d1d5db;
+
+            border-radius: 10px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #16a34a;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(22,163,74,.12);
+        }
+
+        .primary-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #15803d;
+            color: white;
+
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .primary-btn:hover {
+            background: #166534;
+        }
+
+        .switch-auth {
+            text-align: center;
+            margin-top: 18px;
+            color: #6b7280;
+        }
+
+        .switch-auth button {
+            border: none;
+            background: none;
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        #appPage {
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #064e3b;
+            color: white;
+
+            min-height: 65px;
+
+            padding:
+                12px
+                5%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .nav-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-photo {
+            width: 40px;
+            height: 40px;
+
+            border-radius: 50%;
+            object-fit: cover;
+
+            background: #dcfce7;
+        }
+
+
+        /* =====================================================
+           CONTENT
+        ===================================================== */
+
+        .content {
+            width: 90%;
+            max-width: 1100px;
+
+            margin:
+                30px
+                auto;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+
+        /* =====================================================
+           BERANDA
+        ===================================================== */
+
+        .hero {
+            background:
+                linear-gradient(
+                    135deg,
+                    #166534,
+                    #22c55e
+                );
+
+            color: white;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            margin: 8px 0;
+        }
+
+        .menu-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .menu {
+            border: none;
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            text-align: left;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.06);
+
+            transition: .2s;
+        }
+
+        .menu:hover {
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 10px 25px
+                rgba(0,0,0,.10);
+        }
+
+        .menu-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .menu h3 {
+            color: #166534;
+            margin-bottom: 6px;
+        }
+
+        .menu p {
+            color: #6b7280;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            border: none;
+
+            background: #166534;
+            color: white;
+
+            padding:
+                10px
+                15px;
+
+            border-radius: 9px;
+        }
+
+
+        /* =====================================================
+           CARD
+        ===================================================== */
+
+        .card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            margin-bottom: 18px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.06);
+        }
+
+
+        /* =====================================================
+           SEARCH
+        ===================================================== */
+
+        .search {
+            display: flex;
+            gap: 10px;
+
+            margin-bottom: 25px;
+        }
+
+        .search input {
+            flex: 1;
+        }
+
+        .search button {
+            width: 100px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #15803d;
+            color: white;
+
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           MEMBER
+        ===================================================== */
+
+        .members {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+        .member {
+            background: white;
+
+            padding: 22px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.06);
+        }
+
+        .member-photo {
+            width: 90px;
+            height: 90px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            background: #dcfce7;
+
+            margin-bottom: 12px;
+        }
+
+        .member h3 {
+            margin-bottom: 7px;
+        }
+
+        .badge {
+            display: inline-block;
+
+            padding:
+                5px
+                10px;
+
+            border-radius: 20px;
+
+            background: #dcfce7;
+            color: #166534;
+
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .member-info {
+            margin-top: 10px;
+
+            color: #4b5563;
+
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           DELETE BUTTON
+        ===================================================== */
+
+        .delete-btn {
+            width: 100%;
+
+            margin-top: 15px;
+
+            padding: 11px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #dc2626;
+
+            color: white;
+
+            font-weight: bold;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+
+        /* =====================================================
+           ADMIN BADGE
+        ===================================================== */
+
+        .admin-badge {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            padding:
+                5px
+                10px;
+
+            border-radius: 20px;
+
+            background: #fef3c7;
+
+            color: #92400e;
+
+            font-weight: bold;
+
+            font-size: 12px;
+        }
+
+
+        /* =====================================================
+           JADWAL - PILIH KELAS
+        ===================================================== */
+
+        .schedule-class-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 20px;
+
+            margin-top: 20px;
+        }
+
+        .schedule-class-btn {
+
+            border: none;
+
+            background: white;
+
+            padding: 30px 20px;
+
+            border-radius: 18px;
+
+            text-align: center;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.06);
+
+            transition: .2s;
+
+            color: #17251c;
+        }
+
+        .schedule-class-btn:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 12px 30px
+                rgba(0,0,0,.12);
+        }
+
+        .schedule-class-icon {
+
+            width: 70px;
+            height: 70px;
+
+            margin:
+                0
+                auto
+                15px;
+
+            border-radius: 50%;
+
+            background: #dcfce7;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 35px;
+        }
+
+        .schedule-class-btn h2 {
+
+            color: #166534;
+
+            margin-bottom: 8px;
+        }
+
+        .schedule-class-btn p {
+
+            color: #6b7280;
+
+            line-height: 1.5;
+        }
+
+
+        /* =====================================================
+           HASIL JADWAL
+        ===================================================== */
+
+        .schedule-result {
+
+            margin-top: 25px;
+
+            background: #f8faf9;
+
+            padding: 20px;
+
+            border-radius: 18px;
+        }
+
+        .schedule-result-header {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .schedule-result-header p {
+
+            color: #6b7280;
+
+            margin-bottom: 5px;
+        }
+
+        .schedule-result-header h2 {
+
+            color: #166534;
+        }
+
+
+        /* =====================================================
+           JADWAL ITEM
+        ===================================================== */
+
+        .schedule {
+
+            display: grid;
+
+            gap: 15px;
+        }
+
+        .schedule-item {
+
+            background: white;
+
+            border-left:
+                5px solid
+                #16a34a;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 4px 15px
+                rgba(0,0,0,.05);
+        }
+
+        .schedule-item h3 {
+            color: #166534;
+        }
+
+        .schedule-item span {
+            display: block;
+
+            color: #6b7280;
+
+            margin:
+                5px
+                0;
+        }
+
+        .schedule-type {
+            font-weight: bold;
+            color: #166534 !important;
+        }
+
+
+        /* =====================================================
+           KEGIATAN
+        ===================================================== */
+
+        .activities {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .activity {
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 5px 20px
+                rgba(0,0,0,.06);
+        }
+
+        .activity-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .activity h2 {
+            margin-bottom: 8px;
+        }
+
+
+        /* =====================================================
+           SETTINGS
+        ===================================================== */
+
+        .settings {
+
+            max-width: 650px;
+
+            margin:
+                0
+                auto;
+        }
+
+        .profile-center {
+            text-align: center;
+
+            margin-bottom: 20px;
+        }
+
+        .big-photo {
+
+            width: 130px;
+            height: 130px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            background: #dcfce7;
+        }
+
+        .save-btn {
+
+            width: 100%;
+
+            border: none;
+
+            background: #15803d;
+
+            color: white;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            margin-top: 20px;
+
+            font-weight: bold;
+        }
+
+        .logout-btn {
+
+            width: 100%;
+
+            border: none;
+
+            background: #dc2626;
+
+            color: white;
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            margin-top: 12px;
+
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width: 800px) {
+
+            .menu-grid,
+            .members {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .schedule-class-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 550px) {
+
+            .navbar {
+
+                flex-direction: column;
+
+                align-items:
+                    flex-start;
+            }
+
+            .menu-grid,
+            .members,
+            .activities,
+            .schedule-class-grid {
+
+                grid-template-columns:
+                    1fr;
+            }
+
+            .search {
+
+                flex-direction: column;
+            }
+
+            .search button {
+
+                width: 100%;
+
+                padding: 13px;
+            }
+
+            .page-header {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+            }
+
+            .schedule-result-header {
+
+                flex-direction:
+                    column;
+
+                align-items:
+                    flex-start;
+            }
+
+            .auth-box {
+
+                padding: 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     AUTH PAGE
+===================================================== -->
+
+<div id="authPage">
+
+
+    <!-- LOGIN -->
+
+    <div
+        class="auth-box"
+        id="loginBox"
+    >
+
+        <div class="logo">
+            🌲
+        </div>
+
+        <h1>
+            KEHUTANAN UNILA ANGKATAN 2026
+        </h1>
+
+        <p class="subtitle">
+            Sistem Keanggotaan Mahasiswa Kehutanan
+        </p>
+
+        <div id="loginMessage"></div>
+
+        <form id="loginForm">
+
+            <label>
+                NPM
+            </label>
+
+            <input
+                type="text"
+                id="loginNpm"
+                placeholder="Masukkan NPM"
+                required
+            >
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="loginPassword"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                Login
+            </button>
+
+        </form>
+
+        <p class="switch-auth">
+
+            Belum punya akun?
+
+            <button
+                type="button"
+                onclick="showRegister()"
+            >
+                Daftar sekarang
+            </button>
+
+        </p>
+
+    </div>
+
+
+    <!-- REGISTER -->
+
+    <div
+        class="auth-box hidden"
+        id="registerBox"
+    >
+
+        <div class="logo">
+            🌲
+        </div>
+
+        <h1>
+            Registrasi
+        </h1>
+
+        <p class="subtitle">
+            Anggota Mahasiswa Kehutanan UNILA 2026
+        </p>
+
+        <div id="registerMessage"></div>
+
+        <form id="registerForm">
+
+            <label>
+                Nama Lengkap
+            </label>
+
+            <input
+                type="text"
+                id="regNama"
+                placeholder="Nama lengkap"
+                required
+            >
+
+            <label>
+                Tanggal Lahir
+            </label>
+
+            <input
+                type="date"
+                id="regTanggal"
+                required
+            >
+
+            <label>
+                NPM
+            </label>
+
+            <input
+                type="text"
+                id="regNpm"
+                placeholder="Contoh: 2415011001"
+                required
+            >
+
+            <label>
+                Email
+            </label>
+
+            <input
+                type="email"
+                id="regEmail"
+                placeholder="nama@email.com"
+                required
+            >
+
+            <label>
+                Asal Sekolah
+            </label>
+
+            <input
+                type="text"
+                id="regSekolah"
+                placeholder="SMA / SMK / MA"
+                required
+            >
+
+            <label>
+                Asal Daerah
+            </label>
+
+            <input
+                type="text"
+                id="regDaerah"
+                placeholder="Kabupaten / Kota"
+                required
+            >
+
+            <label>
+                Kelas Sekarang
+            </label>
+
+            <input
+                type="text"
+                id="regKelas"
+                placeholder="KHT - A"
+                required
+            >
+
+            <label>
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="regPassword"
+                placeholder="Minimal 6 karakter"
+                required
+            >
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                Daftar Sekarang
+            </button>
+
+        </form>
+
+        <p class="switch-auth">
+
+            Sudah punya akun?
+
+            <button
+                type="button"
+                onclick="showLogin()"
+            >
+                Login
+            </button>
+
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     APPLICATION
+===================================================== -->
+
+<div
+    id="appPage"
+    class="hidden"
+>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="brand">
+            🌲 KEHUTANAN UNILA ANGKATAN 2026
+        </div>
+
+        <div class="nav-profile">
+
+            <img
+                id="navPhoto"
+                class="nav-photo"
+                src=""
+                alt="Profil"
+            >
+
+            <span id="navName"></span>
+
+        </div>
+
+    </nav>
+
+
+    <main class="content">
+
+
+        <!-- =================================================
+             BERANDA
+        ================================================= -->
+
+        <section
+            id="homePage"
+            class="page active"
+        >
+
+            <div class="hero">
+
+                <p>
+                    Selamat datang 👋
+                </p>
+
+                <h1 id="welcomeName">
+                    Mahasiswa Kehutanan
+                </h1>
+
+                <p id="welcomeClass">
+                    KHT - A
+                </p>
+
+            </div>
+
+
+            <div class="menu-grid">
+
+
+                <button
+                    class="menu"
+                    onclick="openPage('membersPage')"
+                >
+
+                    <div class="menu-icon">
+                        🔎
+                    </div>
+
+                    <h3>
+                        Cari Anggota
+                    </h3>
+
+                    <p>
+                        Lihat anggota mahasiswa lainnya
+                    </p>
+
+                </button>
+
+
+                <button
+                    class="menu"
+                    onclick="openPage('schedulePage')"
+                >
+
+                    <div class="menu-icon">
+                        📅
+                    </div>
+
+                    <h3>
+                        Jadwal
+                    </h3>
+
+                    <p>
+                        Pilih dan lihat jadwal kelas
+                    </p>
+
+                </button>
+
+
+                <button
+                    class="menu"
+                    onclick="openPage('activityPage')"
+                >
+
+                    <div class="menu-icon">
+                        🌳
+                    </div>
+
+                    <h3>
+                        Kegiatan
+                    </h3>
+
+                    <p>
+                        Informasi kegiatan kehutanan
+                    </p>
+
+                </button>
+
+
+                <button
+                    class="menu"
+                    onclick="openPage('infoPage')"
+                >
+
+                    <div class="menu-icon">
+                        ℹ️
+                    </div>
+
+                    <h3>
+                        Info
+                    </h3>
+
+                    <p>
+                        Informasi KHT UNILA
+                    </p>
+
+                </button>
+
+
+                <button
+                    class="menu"
+                    onclick="openPage('settingsPage')"
+                >
+
+                    <div class="menu-icon">
+                        ⚙️
+                    </div>
+
+                    <h3>
+                        Setelan
+                    </h3>
+
+                    <p>
+                        Ubah data profil
+                    </p>
+
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ANGGOTA
+        ================================================= -->
+
+        <section
+            id="membersPage"
+            class="page"
+        >
+
+            <div class="page-header">
+
+                <h1>
+                    Daftar Anggota
+                </h1>
+
+                <button
+                    class="back-btn"
+                    onclick="openPage('homePage')"
+                >
+                    ← Beranda
+                </button>
+
+            </div>
+
+            <p
+                style="
+                    color:#6b7280;
+                    margin-bottom:20px;
+                "
+            >
+                Anggota dapat melihat data anggota lain.
+                Email dan password bersifat pribadi.
+            </p>
+
+            <div class="search">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari nama, NPM, kelas, daerah..."
+                    oninput="searchMembers()"
+                >
+
+                <button
+                    onclick="searchMembers()"
+                >
+                    Cari
+                </button>
+
+            </div>
+
+            <div
+                id="membersList"
+                class="members"
+            ></div>
+
+        </section>
+
+
+        <!-- =================================================
+             JADWAL
+        ================================================= -->
+
+        <section
+            id="schedulePage"
+            class="page"
+        >
+
+            <div class="page-header">
+
+                <h1>
+                    Jadwal Perkuliahan
+                </h1>
+
+                <button
+                    class="back-btn"
+                    onclick="openPage('homePage')"
+                >
+                    ← Beranda
+                </button>
+
+            </div>
+
+
+            <p
+                style="
+                    color:#6b7280;
+                    margin-bottom:20px;
+                "
+            >
+                Pilih kelas untuk melihat jadwal
+                perkuliahan.
+            </p>
+
+
+            <!-- PILIH KELAS -->
+
+            <div class="schedule-class-grid">
+
+
+                <button
+                    class="schedule-class-btn"
+                    onclick="showSchedule('A')"
+                >
+
+                    <div class="schedule-class-icon">
+                        📚
+                    </div>
+
+                    <h2>
+                        Jadwal Kelas A
+                    </h2>
+
+                    <p>
+                        Lihat jadwal KHT - A
+                    </p>
+
+                </button>
+
+
+                <button
+                    class="schedule-class-btn"
+                    onclick="showSchedule('B')"
+                >
+
+                    <div class="schedule-class-icon">
+                        📚
+                    </div>
+
+                    <h2>
+                        Jadwal Kelas B
+                    </h2>
+
+                    <p>
+                        Lihat jadwal KHT - B
+                    </p>
+
+                </button>
+
+
+                <button
+                    class="schedule-class-btn"
+                    onclick="showSchedule('C')"
+                >
+
+                    <div class="schedule-class-icon">
+                        📚
+                    </div>
+
+                    <h2>
+                        Jadwal Kelas C
+                    </h2>
+
+                    <p>
+                        Lihat jadwal KHT - C
+                    </p>
+
+                </button>
+
+
+            </div>
+
+
+            <!-- HASIL JADWAL -->
+
+            <div
+                id="scheduleResult"
+                class="schedule-result hidden"
+            >
+
+                <div class="schedule-result-header">
+
+                    <div>
+
+                        <p>
+                            Jadwal Perkuliahan
+                        </p>
+
+                        <h2 id="selectedClass">
+                            KHT - A
+                        </h2>
+
+                    </div>
+
+                    <button
+                        class="back-btn"
+                        onclick="closeSchedule()"
+                    >
+                        ← Pilih Kelas
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="scheduleList"
+                    class="schedule"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             KEGIATAN
+        ================================================= -->
+
+        <section
+            id="activityPage"
+            class="page"
+        >
+
+            <div class="page-header">
+
+                <h1>
+                    Kegiatan
+                </h1>
+
+                <button
+                    class="back-btn"
+                    onclick="openPage('homePage')"
+                >
+                    ← Beranda
+                </button>
+
+            </div>
+
+
+            <div class="activities">
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        🌱
+                    </div>
+
+                    <h2>
+                        Penanaman Pohon
+                    </h2>
+
+                    <p>
+                        Kegiatan penghijauan dan
+                        penanaman pohon.
+                    </p>
+
+                </div>
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        🌳
+                    </div>
+
+                    <h2>
+                        Praktik Lapangan
+                    </h2>
+
+                    <p>
+                        Kegiatan pembelajaran
+                        mahasiswa di lapangan.
+                    </p>
+
+                </div>
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        🏕️
+                    </div>
+
+                    <h2>
+                        Camping Kehutanan
+                    </h2>
+
+                    <p>
+                        Kegiatan kebersamaan
+                        mahasiswa kehutanan.
+                    </p>
+
+                </div>
+
+
+                <div class="activity">
+
+                    <div class="activity-icon">
+                        🦌
+                    </div>
+
+                    <h2>
+                        Konservasi
+                    </h2>
+
+                    <p>
+                        Kegiatan konservasi
+                        keanekaragaman hayati.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             INFO
+        ================================================= -->
+
+        <section
+            id="infoPage"
+            class="page"
+        >
+
+            <div class="page-header">
+
+                <h1>
+                    Informasi
+                </h1>
+
+                <button
+                    class="back-btn"
+                    onclick="openPage('homePage')"
+                >
+                    ← Beranda
+                </button>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>
+                    KHT UNILA 2026
+                </h2>
+
+                <br>
+
+                <p>
+                    Website keanggotaan mahasiswa
+                    kehutanan UNILA tahun 2026.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <h2>
+                    Privasi Anggota
+                </h2>
+
+                <br>
+
+                <p>
+                    Anggota dapat melihat nama,
+                    tanggal lahir, NPM, asal sekolah,
+                    asal daerah, kelas, dan foto
+                    anggota lainnya.
+                </p>
+
+                <br>
+
+                <p>
+                    <strong>
+                        Email dan password tidak
+                        ditampilkan kepada anggota lain.
+                    </strong>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SETELAN
+        ================================================= -->
+
+        <section
+            id="settingsPage"
+            class="page"
+        >
+
+            <div class="page-header">
+
+                <h1>
+                    Setelan Profil
+                </h1>
+
+                <button
+                    class="back-btn"
+                    onclick="openPage('homePage')"
+                >
+                    ← Beranda
+                </button>
+
+            </div>
+
+
+            <div class="card settings">
+
+
+                <div class="profile-center">
+
+                    <img
+                        id="profilePreview"
+                        class="big-photo"
+                        src=""
+                        alt="Foto Profil"
+                    >
+
+                </div>
+
+
+                <label>
+                    Foto Profil
+                </label>
+
+                <input
+                    type="file"
+                    id="profilePhoto"
+                    accept="image/*"
+                    onchange="previewPhoto(event)"
+                >
+
+
+                <label>
+                    Nama Lengkap
+                </label>
+
+                <input
+                    type="text"
+                    id="settingName"
+                >
+
+
+                <label>
+                    Tanggal Lahir
+                </label>
+
+                <input
+                    type="date"
+                    id="settingBirth"
+                >
+
+
+                <label>
+                    NPM
+                </label>
+
+                <input
+                    type="text"
+                    id="settingNpm"
+                    disabled
+                >
+
+
+                <label>
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="settingEmail"
+                    disabled
+                >
+
+
+                <label>
+                    Asal Sekolah
+                </label>
+
+                <input
+                    type="text"
+                    id="settingSchool"
+                >
+
+
+                <label>
+                    Asal Daerah
+                </label>
+
+                <input
+                    type="text"
+                    id="settingRegion"
+                >
+
+
+                <label>
+                    Kelas
+                </label>
+
+                <input
+                    type="text"
+                    id="settingClass"
+                >
+
+
+                <label>
+                    Password Baru
+                </label>
+
+                <input
+                    type="password"
+                    id="settingPassword"
+                    placeholder="Kosongkan jika tidak ingin mengubah"
+                >
+
+
+                <button
+                    class="save-btn"
+                    onclick="saveSettings()"
+                >
+                    Simpan Perubahan
+                </button>
+
+
+                <button
+                    class="logout-btn"
+                    onclick="logout()"
+                >
+                    Keluar dari Akun
+                </button>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script>
+
+
+/* =====================================================
+   DATA USER
+===================================================== */
+
+let users =
+    JSON.parse(
+        localStorage.getItem("kht_users")
+    ) || [];
+
+
+let currentUserId =
+    localStorage.getItem(
+        "kht_current_user"
+    );
+
+
+/* =====================================================
+   ADMIN DEFAULT
+===================================================== */
+
+function createAdmin() {
+
+    const adminExists =
+        users.some(
+            user =>
+                user.role === "admin"
+        );
+
+
+    if (!adminExists) {
+
+        users.push({
+
+            id: "admin-001",
+
+            nama:
+                "Administrator KHT UNILA",
+
+            tanggal:
+                "2000-01-01",
+
+            npm:
+                "ADMIN",
+
+            email:
+                "admin@kht-unila.local",
+
+            sekolah:
+                "Universitas Lampung",
+
+            daerah:
+                "Lampung",
+
+            kelas:
+                "KHT - ADMIN",
+
+            password:
+                "admin123",
+
+            foto:
+                "",
+
+            role:
+                "admin"
+
+        });
+
+
+        saveUsers();
+
+    }
+
+}
+
+
+createAdmin();
+
+
+/* =====================================================
+   SAVE USERS
+===================================================== */
+
+function saveUsers() {
+
+    localStorage.setItem(
+        "kht_users",
+        JSON.stringify(users)
+    );
+
+}
+
+
+/* =====================================================
+   LOGIN / REGISTER PAGE
+===================================================== */
+
+function showLogin() {
+
+    document
+        .getElementById("loginBox")
+        .classList
+        .remove("hidden");
+
+
+    document
+        .getElementById("registerBox")
+        .classList
+        .add("hidden");
+
+}
+
+
+function showRegister() {
+
+    document
+        .getElementById("loginBox")
+        .classList
+        .add("hidden");
+
+
+    document
+        .getElementById("registerBox")
+        .classList
+        .remove("hidden");
+
+}
+
+
+/* =====================================================
+   REGISTER
+===================================================== */
+
+document
+    .getElementById("registerForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const nama =
+                document
+                .getElementById("regNama")
+                .value
+                .trim();
+
+
+            const tanggal =
+                document
+                .getElementById("regTanggal")
+                .value;
+
+
+            const npm =
+                document
+                .getElementById("regNpm")
+                .value
+                .trim();
+
+
+            const email =
+                document
+                .getElementById("regEmail")
+                .value
+                .trim();
+
+
+            const sekolah =
+                document
+                .getElementById("regSekolah")
+                .value
+                .trim();
+
+
+            const daerah =
+                document
+                .getElementById("regDaerah")
+                .value
+                .trim();
+
+
+            const kelas =
+                document
+                .getElementById("regKelas")
+                .value
+                .trim()
+                .toUpperCase();
+
+
+            const password =
+                document
+                .getElementById("regPassword")
+                .value;
+
+
+            /* FORMAT KELAS */
+
+            if (
+                !/^KHT\s*-\s*[A-Z0-9]+$/i
+                    .test(kelas)
+            ) {
+
+                showMessage(
+                    "registerMessage",
+                    "Format kelas harus seperti KHT - A."
+                );
+
+                return;
+
+            }
+
+
+            /* PASSWORD */
+
+            if (
+                password.length < 6
+            ) {
+
+                showMessage(
+                    "registerMessage",
+                    "Password minimal 6 karakter."
+                );
+
+                return;
+
+            }
+
+
+            /* NPM */
+
+            const npmExists =
+                users.some(
+                    user =>
+                        user.npm === npm
+                );
+
+
+            if (npmExists) {
+
+                showMessage(
+                    "registerMessage",
+                    "NPM sudah terdaftar."
+                );
+
+                return;
+
+            }
+
+
+            /* EMAIL */
+
+            const emailExists =
+                users.some(
+                    user =>
+                        user.email
+                            .toLowerCase()
+                        ===
+                        email
+                            .toLowerCase()
+                );
+
+
+            if (emailExists) {
+
+                showMessage(
+                    "registerMessage",
+                    "Email sudah terdaftar."
+                );
+
+                return;
+
+            }
+
+
+            /* USER BARU */
+
+            const newUser = {
+
+                id:
+                    Date.now(),
+
+                nama:
+                    nama,
+
+                tanggal:
+                    tanggal,
+
+                npm:
+                    npm,
+
+                email:
+                    email,
+
+                sekolah:
+                    sekolah,
+
+                daerah:
+                    daerah,
+
+                kelas:
+                    kelas,
+
+                password:
+                    password,
+
+                foto:
+                    "",
+
+                role:
+                    "member"
+
+            };
+
+
+            users.push(
+                newUser
+            );
+
+
+            saveUsers();
+
+
+            alert(
+                "Registrasi berhasil! Silakan login."
+            );
+
+
+            document
+                .getElementById(
+                    "registerForm"
+                )
+                .reset();
+
+
+            showLogin();
+
+        }
+    );
+
+
+/* =====================================================
+   LOGIN
+===================================================== */
+
+document
+    .getElementById("loginForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            event.preventDefault();
+
+
+            const npm =
+                document
+                .getElementById("loginNpm")
+                .value
+                .trim();
+
+
+            const password =
+                document
+                .getElementById("loginPassword")
+                .value;
+
+
+            const user =
+                users.find(
+                    user =>
+                        user.npm === npm &&
+                        user.password === password
+                );
+
+
+            if (!user) {
+
+                showMessage(
+                    "loginMessage",
+                    "NPM atau password salah."
+                );
+
+                return;
+
+            }
+
+
+            currentUserId =
+                user.id;
+
+
+            localStorage.setItem(
+                "kht_current_user",
+                currentUserId
+            );
+
+
+            openApp();
+
+        }
+    );
+
+
+/* =====================================================
+   CURRENT USER
+===================================================== */
+
+function getCurrentUser() {
+
+    return users.find(
+        user =>
+            String(user.id)
+            ===
+            String(currentUserId)
+    );
+
+}
+
+
+/* =====================================================
+   ADMIN CHECK
+===================================================== */
+
+function isAdmin() {
+
+    const user =
+        getCurrentUser();
+
+
+    return (
+        user &&
+        user.role === "admin"
+    );
+
+}
+
+
+/* =====================================================
+   OPEN APP
+===================================================== */
+
+function openApp() {
+
+    document
+        .getElementById("authPage")
+        .classList
+        .add("hidden");
+
+
+    document
+        .getElementById("appPage")
+        .classList
+        .remove("hidden");
+
+
+    updateUserInterface();
+
+    renderMembers();
+
+}
+
+
+/* =====================================================
+   UPDATE UI
+===================================================== */
+
+function updateUserInterface() {
+
+    const user =
+        getCurrentUser();
+
+
+    if (!user) return;
+
+
+    document
+        .getElementById("navName")
+        .textContent =
+        user.nama;
+
+
+    document
+        .getElementById("welcomeName")
+        .textContent =
+        user.nama;
+
+
+    document
+        .getElementById("welcomeClass")
+        .textContent =
+        user.role === "admin"
+            ? "ADMINISTRATOR"
+            : user.kelas;
+
+
+    const avatar =
+        user.foto ||
+        createDefaultAvatar(
+            user.nama
+        );
+
+
+    document
+        .getElementById("navPhoto")
+        .src =
+        avatar;
+
+
+    document
+        .getElementById("profilePreview")
+        .src =
+        avatar;
+
+
+    document
+        .getElementById("settingName")
+        .value =
+        user.nama;
+
+
+    document
+        .getElementById("settingBirth")
+        .value =
+        user.tanggal;
+
+
+    document
+        .getElementById("settingNpm")
+        .value =
+        user.npm;
+
+
+    document
+        .getElementById("settingEmail")
+        .value =
+        user.email;
+
+
+    document
+        .getElementById("settingSchool")
+        .value =
+        user.sekolah;
+
+
+    document
+        .getElementById("settingRegion")
+        .value =
+        user.daerah;
+
+
+    document
+        .getElementById("settingClass")
+        .value =
+        user.kelas;
+
+}
+
+
+/* =====================================================
+   NAVIGASI HALAMAN
+===================================================== */
+
+function openPage(pageId) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(
+            page =>
+                page.classList
+                    .remove("active")
+        );
+
+
+    document
+        .getElementById(pageId)
+        .classList
+        .add("active");
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+
+    if (
+        pageId === "membersPage"
+    ) {
+
+        renderMembers();
+
+    }
+
+
+    if (
+        pageId === "settingsPage"
+    ) {
+
+        updateUserInterface();
+
+    }
+
+
+    if (
+        pageId === "schedulePage"
+    ) {
+
+        closeSchedule();
+
+    }
+
+}
+
+
+/* =====================================================
+   RENDER MEMBER
+===================================================== */
+
+function renderMembers(
+    keyword = ""
+) {
+
+    const container =
+        document
+        .getElementById(
+            "membersList"
+        );
+
+
+    container.innerHTML = "";
+
+
+    const search =
+        keyword
+            .toLowerCase()
+            .trim();
+
+
+    const filtered =
+        users.filter(
+            user => {
+
+                return (
+
+                    user.nama
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    user.npm
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    user.kelas
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    user.daerah
+                        .toLowerCase()
+                        .includes(search)
+
+                );
+
+            }
+        );
+
+
+    if (
+        filtered.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div class="card">
+
+                Tidak ada anggota ditemukan.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    filtered.forEach(
+        user => {
+
+            const card =
+                document
+                .createElement("div");
+
+
+            card.className =
+                "member";
+
+
+            let adminLabel = "";
+
+
+            if (
+                user.role === "admin"
+            ) {
+
+                adminLabel = `
+
+                    <div class="admin-badge">
+
+                        👑 ADMIN
+
+                    </div>
+
+                `;
+
+            }
+
+
+            let deleteButton = "";
+
+
+            /* HANYA ADMIN YANG BISA HAPUS */
+
+            if (
+                isAdmin() &&
+                user.role !== "admin"
+            ) {
+
+                deleteButton = `
+
+                    <button
+                        class="delete-btn"
+                        onclick="deleteMember('${user.id}')"
+                    >
+
+                        🗑️ Hapus Anggota
+
+                    </button>
+
+                `;
+
+            }
+
+
+            card.innerHTML = `
+
+                <img
+                    class="member-photo"
+                    src="${
+                        user.foto ||
+                        createDefaultAvatar(
+                            user.nama
+                        )
+                    }"
+                    alt="Foto anggota"
+                >
+
+
+                <h3>
+
+                    ${
+                        escapeHTML(
+                            user.nama
+                        )
+                    }
+
+                </h3>
+
+
+                <span class="badge">
+
+                    ${
+                        escapeHTML(
+                            user.kelas
+                        )
+                    }
+
+                </span>
+
+
+                ${adminLabel}
+
+
+                <div class="member-info">
+
+                    <p>
+
+                        <strong>NPM:</strong>
+
+                        ${
+                            escapeHTML(
+                                user.npm
+                            )
+                        }
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Tanggal lahir:
+                        </strong>
+
+                        ${
+                            escapeHTML(
+                                user.tanggal
+                            )
+                        }
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Asal sekolah:
+                        </strong>
+
+                        ${
+                            escapeHTML(
+                                user.sekolah
+                            )
+                        }
+
+                    </p>
+
+
+                    <p>
+
+                        <strong>
+                            Asal daerah:
+                        </strong>
+
+                        ${
+                            escapeHTML(
+                                user.daerah
+                            )
+                        }
+
+                    </p>
+
+                </div>
+
+
+                ${deleteButton}
+
+            `;
+
+
+            container.appendChild(
+                card
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+function searchMembers() {
+
+    const keyword =
+        document
+        .getElementById(
+            "searchInput"
+        )
+        .value;
+
+
+    renderMembers(
+        keyword
+    );
+
+}
+
+
+/* =====================================================
+   DELETE MEMBER
+===================================================== */
+
+function deleteMember(
+    userId
+) {
+
+    if (!isAdmin()) {
+
+        alert(
+            "Anda tidak memiliki izin untuk menghapus anggota."
+        );
+
+        return;
+
+    }
+
+
+    const user =
+        users.find(
+            u =>
+                String(u.id)
+                ===
+                String(userId)
+        );
+
+
+    if (!user) {
+
+        alert(
+            "Data anggota tidak ditemukan."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        user.role === "admin"
+    ) {
+
+        alert(
+            "Akun admin tidak dapat dihapus."
+        );
+
+        return;
+
+    }
+
+
+    const confirmDelete =
+        confirm(
+
+            "Yakin ingin menghapus anggota?\n\n" +
+
+            "Nama: " +
+            user.nama +
+
+            "\nNPM: " +
+            user.npm +
+
+            "\n\nData yang dihapus tidak dapat dikembalikan."
+
+        );
+
+
+    if (!confirmDelete) {
+
+        return;
+
+    }
+
+
+    users =
+        users.filter(
+            u =>
+                String(u.id)
+                !==
+                String(userId)
+        );
+
+
+    saveUsers();
+
+
+    renderMembers();
+
+
+    alert(
+        "Data anggota berhasil dihapus."
+    );
+
+}
+
+
+/* =====================================================
+   DATA JADWAL
+===================================================== */
+
+const classSchedules = {
+
+
+    /* =================================================
+       KELAS A
+       TANPA DOSEN DAN RUANGAN
+    ================================================= */
+
+    A: [
+
+        {
+            hari: "Senin",
+            waktu: "07.00 - 09.50",
+            mataKuliah: "Biologi",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Senin",
+            waktu: "10.00 - 12.50",
+            mataKuliah: "Bahasa Inggris",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Senin",
+            waktu: "13.00 - 14.40",
+            mataKuliah:
+                "Pengantar Ekonomi Kehutanan & Lingkungan",
+            jenis: "Kuliah"
+        },
+
+
+        {
+            hari: "Selasa",
+            waktu: "10.00 - 11.40",
+            mataKuliah: "Biologi",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Selasa",
+            waktu: "13.00 - 13.50",
+            mataKuliah: "Dendrologi",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Selasa",
+            waktu: "14.00 - 16.50",
+            mataKuliah: "Dendrologi",
+            jenis: "Praktikum"
+        },
+
+
+        {
+            hari: "Rabu",
+            waktu: "08.00 - 09.40",
+            mataKuliah: "Pengantar Ilmu Kehutanan",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Rabu",
+            waktu: "15.00 - 16.40",
+            mataKuliah: "Bahasa Inggris",
+            jenis: "Kuliah"
+        },
+
+
+        {
+            hari: "Kamis",
+            waktu: "07.00 - 09.50",
+            mataKuliah: "Agama Islam",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Kamis",
+            waktu: "10.00 - 11.40",
+            mataKuliah: "Pendidikan Karakter",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Kamis",
+            waktu: "15.00 - 16.40",
+            mataKuliah: "Pancasila",
+            jenis: "Kuliah"
+        },
+
+
+        {
+            hari: "Jumat",
+            waktu: "07.00 - 09.50",
+            mataKuliah:
+                "Pengantar Ekonomi Kehutanan & Lingkungan",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Jumat",
+            waktu: "10.00 - 11.40",
+            mataKuliah: "Agama Islam",
+            jenis: "Kuliah"
+        }
+
+    ],
+
+
+    /* =================================================
+       KELAS B
+    ================================================= */
+
+    B: [
+
+        {
+            hari: "Senin",
+            waktu: "10:00 - 12:50",
+            mataKuliah: "Agama Islam",
+            dosen: "Dosen UNILA",
+            ruang: "KHT 3.2",
+            jenis: "Responsi"
+        },
+
+        {
+            hari: "Senin",
+            waktu: "13:00 - 14:40",
+            mataKuliah: "Biologi",
+            dosen: "Dosen UNILA",
+            ruang: "KHT 2",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Selasa",
+            waktu: "07:00 - 09:50",
+            mataKuliah: "Biologi",
+            dosen: "Dosen UNILA",
+            ruang: "Lab. Silvikultur",
+            jenis: "Praktikum"
+        },
+
+        {
+            hari: "Selasa",
+            waktu: "10:00 - 12:50",
+            mataKuliah:
+                "Pengantar Ekonomi Kehutanan & Lingkungan",
+            dosen: "Dosen UNILA",
+            ruang: "Lab. IPH",
+            jenis: "Praktikum"
+        },
+
+        {
+            hari: "Selasa",
+            waktu: "15:00 - 17:50",
+            mataKuliah: "Bahasa Inggris",
+            dosen: "Dosen UNILA",
+            ruang: "KHT 3.5",
+            jenis: "Responsi"
+        },
+
+        {
+            hari: "Rabu",
+            waktu: "10:00 - 11:40",
+            mataKuliah: "Agama Islam",
+            dosen: "Dosen UNILA",
+            ruang: "KHT 2",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Rabu",
+            waktu: "15:00 - 15:50",
+            mataKuliah: "Dendrologi",
+            dosen: "Dosen UNILA",
+            ruang: "KHT 3.1",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Kamis",
+            waktu: "10:00 - 12:50",
+            mataKuliah: "Dendrologi",
+            dosen: "Dosen UNILA",
+            ruang: "Lab. Silvikultur",
+            jenis: "Praktikum"
+        },
+
+        {
+            hari: "Kamis",
+            waktu: "13:00 - 14:40",
+            mataKuliah:
+                "Pengantar Ekonomi Kehutanan & Lingkungan",
+            dosen: "Dosen UNILA",
+            ruang: "KHT 3.4",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Kamis",
+            waktu: "15:00 - 16:40",
+            mataKuliah: "Bahasa Inggris",
+            dosen: "Dosen UNILA",
+            ruang: "KHT 3.5",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Jumat",
+            waktu: "08:00 - 09:40",
+            mataKuliah: "Pendidikan Karakter",
+            dosen: "Dosen UNILA",
+            ruang: "KHT 2",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Jumat",
+            waktu: "10:00 - 11:40",
+            mataKuliah: "Pengantar Ilmu Kehutanan",
+            dosen: "Dosen UNILA",
+            ruang: "KHT 2",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Jumat",
+            waktu: "13:10 - 14:50",
+            mataKuliah: "Pancasila",
+            dosen: "Dosen UNILA",
+            ruang: "KHT",
+            jenis: "Kuliah"
+        }
+
+    ],
+
+
+    /* =================================================
+       KELAS C
+    ================================================= */
+
+    C: [
+
+        {
+            hari: "Senin",
+            waktu: "08:00 - 09:40",
+            mataKuliah: "Pancasila",
+            dosen:
+                "Bainah Sari Dewi; Kuswanta F Hidayat; Novryanti",
+            ruang: "KHT 1",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Senin",
+            waktu: "15:00 - 16:40",
+            mataKuliah: "Bahasa Inggris",
+            dosen:
+                "Wahyu Hidayat; Intan Fajar S",
+            ruang: "KHT 3.3",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Selasa",
+            waktu: "07:00 - 09:50",
+            mataKuliah:
+                "Pengantar Ekonomi Kehutanan dan Lingkungan",
+            dosen:
+                "Rommy Qurniati; Samsul Bakri",
+            ruang:
+                "Lab. Inventarisasi dan Penataan Hutan",
+            jenis: "Praktikum"
+        },
+
+        {
+            hari: "Selasa",
+            waktu: "15:00 - 16:40",
+            mataKuliah: "Biologi",
+            dosen:
+                "Inggar Damayanti; Duryat; Rusita",
+            ruang: "KHT 3.2",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Rabu",
+            waktu: "07:00 - 09:50",
+            mataKuliah: "Bahasa Inggris",
+            dosen:
+                "Wahyu Hidayat; Intan Fajar S",
+            ruang: "KHT 3.4",
+            jenis: "Responsi"
+        },
+
+        {
+            hari: "Rabu",
+            waktu: "10:00 - 12:50",
+            mataKuliah: "Agama Islam",
+            dosen:
+                "Joni Putra; Rima Yuni Saputri",
+            ruang: "KHT 3.1",
+            jenis: "Responsi"
+        },
+
+        {
+            hari: "Rabu",
+            waktu: "13:00 - 14:40",
+            mataKuliah:
+                "Pengantar Ilmu Kehutanan",
+            dosen:
+                "Sugeng P. Harianto; Indriyanto; Christine Wulandari; Hari Kaskoyo",
+            ruang: "KHT 2",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Kamis",
+            waktu: "07:00 - 09:50",
+            mataKuliah: "Biologi",
+            dosen:
+                "Inggar Damayanti; Duryat; Rusita",
+            ruang: "Lab. Silvikultur",
+            jenis: "Praktikum"
+        },
+
+        {
+            hari: "Kamis",
+            waktu: "10:00 - 11:40",
+            mataKuliah: "Agama Islam",
+            dosen:
+                "Joni Putra; Rima Yuni Saputri",
+            ruang: "KHT 3.5",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Kamis",
+            waktu: "15:00 - 16:40",
+            mataKuliah:
+                "Pengantar Ekonomi Kehutanan dan Lingkungan",
+            dosen:
+                "Rommy Qurniati; Samsul Bakri",
+            ruang: "KHT 3.1",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Jumat",
+            waktu: "08:00 - 08:50",
+            mataKuliah: "Dendrologi",
+            dosen:
+                "Indriyanto; Inggar Damayanti; Surnayanti",
+            ruang: "KHT 3.3",
+            jenis: "Kuliah"
+        },
+
+        {
+            hari: "Jumat",
+            waktu: "09:00 - 11:50",
+            mataKuliah: "Dendrologi",
+            dosen:
+                "Indriyanto; Inggar Damayanti; Surnayanti",
+            ruang: "Lab. Silvikultur",
+            jenis: "Praktikum"
+        },
+
+        {
+            hari: "Jumat",
+            waktu: "13:10 - 14:50",
+            mataKuliah: "Pendidikan Karakter",
+            dosen:
+                "Bainah Sari Dewi; Machya Kartika Tsani; Sugeng P. Harianto; Indriyanto; Wahyu Hidayat + Christine W",
+            ruang: "KHT 2",
+            jenis: "Kuliah"
+        }
+
+    ]
+
+};
+
+
+/* =====================================================
+   TAMPILKAN JADWAL
+===================================================== */
+
+function showSchedule(
+    className
+) {
+
+    const result =
+        document
+        .getElementById(
+            "scheduleResult"
+        );
+
+
+    const title =
+        document
+        .getElementById(
+            "selectedClass"
+        );
+
+
+    const list =
+        document
+        .getElementById(
+            "scheduleList"
+        );
+
+
+    title.textContent =
+        "KHT - " +
+        className;
+
+
+    list.innerHTML = "";
+
+
+    const schedules =
+        classSchedules[
+            className
+        ];
+
+
+    schedules.forEach(
+        schedule => {
+
+            const item =
+                document
+                .createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "schedule-item";
+
+
+            /*
+             * KELAS A
+             * Tidak menampilkan dosen dan ruangan
+             */
+
+            if (
+                className === "A"
+            ) {
+
+                item.innerHTML = `
+
+                    <h3>
+
+                        ${escapeHTML(
+                            schedule.hari
+                        )}
+
+                    </h3>
+
+
+                    <span>
+
+                        🕐
+                        ${escapeHTML(
+                            schedule.waktu
+                        )}
+
+                    </span>
+
+
+                    <p>
+
+                        <strong>
+
+                            ${escapeHTML(
+                                schedule.mataKuliah
+                            )}
+
+                        </strong>
+
+                    </p>
+
+
+                    <span class="schedule-type">
+
+                        📚
+                        ${escapeHTML(
+                            schedule.jenis
+                        )}
+
+                    </span>
+
+                `;
+
+            }
+
+
+            /*
+             * KELAS B & C
+             * Menampilkan dosen dan ruangan
+             */
+
+            else {
+
+                item.innerHTML = `
+
+                    <h3>
+
+                        ${escapeHTML(
+                            schedule.hari
+                        )}
+
+                    </h3>
+
+
+                    <span>
+
+                        🕐
+                        ${escapeHTML(
+                            schedule.waktu
+                        )}
+
+                    </span>
+
+
+                    <p>
+
+                        <strong>
+
+                            ${escapeHTML(
+                                schedule.mataKuliah
+                            )}
+
+                        </strong>
+
+                    </p>
+
+
+                    <span class="schedule-type">
+
+                        📚
+                        ${escapeHTML(
+                            schedule.jenis
+                        )}
+
+                    </span>
+
+
+                    <span>
+
+                        👨‍🏫
+                        ${escapeHTML(
+                            schedule.dosen
+                        )}
+
+                    </span>
+
+
+                    <span>
+
+                        📍
+                        ${escapeHTML(
+                            schedule.ruang
+                        )}
+
+                    </span>
+
+                `;
+
+            }
+
+
+            list.appendChild(
+                item
+            );
+
+        }
+    );
+
+
+    result.classList
+        .remove("hidden");
+
+
+    result.scrollIntoView({
+
+        behavior: "smooth",
+
+        block: "start"
+
+    });
+
+}
+
+
+/* =====================================================
+   TUTUP HASIL JADWAL
+===================================================== */
+
+function closeSchedule() {
+
+    document
+        .getElementById(
+            "scheduleResult"
+        )
+        .classList
+        .add("hidden");
+
+
+    document
+        .getElementById(
+            "scheduleList"
+        )
+        .innerHTML = "";
+
+}
+
+
+/* =====================================================
+   SAVE SETTINGS
+===================================================== */
+
+function saveSettings() {
+
+    const user =
+        getCurrentUser();
+
+
+    if (!user) return;
+
+
+    const nama =
+        document
+        .getElementById(
+            "settingName"
+        )
+        .value
+        .trim();
+
+
+    const tanggal =
+        document
+        .getElementById(
+            "settingBirth"
+        )
+        .value;
+
+
+    const sekolah =
+        document
+        .getElementById(
+            "settingSchool"
+        )
+        .value
+        .trim();
+
+
+    const daerah =
+        document
+        .getElementById(
+            "settingRegion"
+        )
+        .value
+        .trim();
+
+
+    const kelas =
+        document
+        .getElementById(
+            "settingClass"
+        )
+        .value
+        .trim()
+        .toUpperCase();
+
+
+    const password =
+        document
+        .getElementById(
+            "settingPassword"
+        )
+        .value;
+
+
+    if (!nama) {
+
+        alert(
+            "Nama lengkap wajib diisi."
+        );
+
+        return;
+
+    }
+
+
+    if (!tanggal) {
+
+        alert(
+            "Tanggal lahir wajib diisi."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !/^KHT\s*-\s*[A-Z0-9]+$/i
+            .test(kelas)
+    ) {
+
+        alert(
+            "Format kelas harus seperti KHT - A."
+        );
+
+        return;
+
+    }
+
+
+    user.nama =
+        nama;
+
+
+    user.tanggal =
+        tanggal;
+
+
+    user.sekolah =
+        sekolah;
+
+
+    user.daerah =
+        daerah;
+
+
+    user.kelas =
+        kelas;
+
+
+    if (
+        password !== ""
+    ) {
+
+        if (
+            password.length < 6
+        ) {
+
+            alert(
+                "Password minimal 6 karakter."
+            );
+
+            return;
+
+        }
+
+
+        user.password =
+            password;
+
+    }
+
+
+    saveUsers();
+
+
+    document
+        .getElementById(
+            "settingPassword"
+        )
+        .value =
+        "";
+
+
+    updateUserInterface();
+
+
+    renderMembers();
+
+
+    alert(
+        "Profil berhasil diperbarui."
+    );
+
+}
+
+
+/* =====================================================
+   FOTO PROFIL
+===================================================== */
+
+function previewPhoto(
+    event
+) {
+
+    const file =
+        event
+            .target
+            .files[0];
+
+
+    if (!file) return;
+
+
+    if (
+        !file.type
+            .startsWith("image/")
+    ) {
+
+        alert(
+            "File harus berupa gambar."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        file.size >
+        2 * 1024 * 1024
+    ) {
+
+        alert(
+            "Ukuran foto maksimal 2 MB."
+        );
+
+        return;
+
+    }
+
+
+    const reader =
+        new FileReader();
+
+
+    reader.onload =
+        function(event) {
+
+            const user =
+                getCurrentUser();
+
+
+            if (!user) return;
+
+
+            user.foto =
+                event.target.result;
+
+
+            saveUsers();
+
+
+            document
+                .getElementById(
+                    "profilePreview"
+                )
+                .src =
+                event.target.result;
+
+
+            document
+                .getElementById(
+                    "navPhoto"
+                )
+                .src =
+                event.target.result;
+
+
+            renderMembers();
+
+        };
+
+
+    reader.readAsDataURL(
+        file
+    );
+
+}
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+function logout() {
+
+    localStorage.removeItem(
+        "kht_current_user"
+    );
+
+
+    currentUserId =
+        null;
+
+
+    document
+        .getElementById(
+            "appPage"
+        )
+        .classList
+        .add("hidden");
+
+
+    document
+        .getElementById(
+            "authPage"
+        )
+        .classList
+        .remove("hidden");
+
+
+    document
+        .getElementById(
+            "loginForm"
+        )
+        .reset();
+
+
+    showLogin();
+
+}
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function showMessage(
+    elementId,
+    message
+) {
+
+    document
+        .getElementById(
+            elementId
+        )
+        .innerHTML = `
+
+            <div class="message">
+
+                ${
+                    escapeHTML(
+                        message
+                    )
+                }
+
+            </div>
+
+        `;
+
+}
+
+
+/* =====================================================
+   DEFAULT AVATAR
+===================================================== */
+
+function createDefaultAvatar(
+    name
+) {
+
+    const initial =
+        name
+            ? name
+                .charAt(0)
+                .toUpperCase()
+            : "U";
+
+
+    const svg = `
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="200"
+            height="200"
+        >
+
+            <rect
+                width="100%"
+                height="100%"
+                fill="#dcfce7"
+            />
+
+
+            <text
+                x="50%"
+                y="58%"
+                text-anchor="middle"
+                font-size="90"
+                font-family="Arial"
+                font-weight="bold"
+                fill="#166534"
+            >
+
+                ${initial}
+
+            </text>
+
+        </svg>
+
+    `;
+
+
+    return (
+        "data:image/svg+xml;charset=UTF-8," +
+        encodeURIComponent(svg)
+    );
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(
+    text
+) {
+
+    return String(text)
+
+        .replaceAll(
+            "&",
+            "&amp;"
+        )
+
+        .replaceAll(
+            "<",
+            "&lt;"
+        )
+
+        .replaceAll(
+            ">",
+            "&gt;"
+        )
+
+        .replaceAll(
+            '"',
+            "&quot;"
+        )
+
+        .replaceAll(
+            "'",
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   AUTO LOGIN
+===================================================== */
+
+if (currentUserId) {
+
+    const user =
+        getCurrentUser();
+
+
+    if (user) {
+
+        openApp();
+
+    } else {
+
+        localStorage.removeItem(
+            "kht_current_user"
+        );
+
+    }
+
+}
+
+
+</script>
+
+</body>
+
+</html>
